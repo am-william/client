@@ -1,0 +1,74 @@
+# Build somente Windows (instalador NSIS) do client com o patch de impressoras.
+# Sem assinatura e sem release: o instalador sai como artifact do workflow.
+name: Build Windows (printer-redirect)
+
+on:
+  push:
+    branches:
+      - printer-redirect
+  workflow_dispatch:
+
+env:
+  VERSION: "4.1.9"
+
+jobs:
+  go-client:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v4
+        with:
+          go-version: "1.21"
+      - name: Build Go client
+        run: make build-all
+        working-directory: go-client
+      - uses: actions/upload-artifact@v4
+        with:
+          name: go-client-binaries
+          path: go-client/build/
+          retention-days: 1
+
+  windows:
+    needs: go-client
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: go-client-binaries
+          path: go-client/build/
+
+      - name: Install Go client into Tauri resources
+        run: make install
+        working-directory: go-client
+
+      - uses: pnpm/action-setup@v4
+        with:
+          run_install: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "23"
+          cache: pnpm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Install frontend dependencies
+        run: pnpm install
+
+      - name: Set version
+        run: pnpm run set_version
+
+      - name: Rust unit tests (printer redirect)
+        run: cargo test --lib connect_token
+        working-directory: src-tauri
+
+      - name: Build NSIS installer
+        run: pnpm tauri build --bundles nsis
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: JumpServerClient-4.1.9-printer-redirect-windows
+          path: src-tauri/target/release/bundle/nsis/*.exe
+          retention-days: 30
