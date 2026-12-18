@@ -17,9 +17,11 @@ const {
   charset,
   rdpResolution,
   backspaceAsCtrlH,
+  rdpPrintersRedirect,
   setCharsetPreference,
   setRdpResolutionPreference,
-  setBackspacePreference
+  setBackspacePreference,
+  setRdpPrintersRedirectPreference
 } = settingManager;
 
 const languageItems = computed<LangItem[]>(() => {
@@ -109,6 +111,11 @@ const selectedEnabled = computed<boolean>({
   get: () => backspaceAsCtrlH.value ?? false,
   set: (value: boolean) => setBackspacePreference(!!value)
 });
+
+const selectedPrintersRedirect = computed<boolean>({
+  get: () => rdpPrintersRedirect.value ?? false,
+  set: (value: boolean) => setRdpPrintersRedirectPreference(!!value)
+});
 </script>
 
 <template>
@@ -143,6 +150,20 @@ const selectedEnabled = computed<boolean>({
       <USelect
         v-model="selectedresolution"
         :items="resolutionItems"
+        value-key="id"
+        option-attribute="label"
+        class="w-56"
+      />
+    </div>
+
+    <USeparator />
+
+    <div class="flex items-center justify-between">
+      <span class="text-sm font-medium">{{ t("Setting.PrintersRedirect") }}</span>
+
+      <USelect
+        v-model="selectedPrintersRedirect"
+        :items="boolOptions"
         value-key="id"
         option-attribute="label"
         class="w-56"

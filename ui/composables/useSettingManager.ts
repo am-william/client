@@ -225,6 +225,11 @@ export const useSettingManager = () => {
     persist({ rdpSmartSize: state.rdpSmartSize });
   };
 
+  const setRdpPrintersRedirectPreference = (enabled: boolean) => {
+    state.rdpPrintersRedirect = !!enabled;
+    persist({ rdpPrintersRedirect: state.rdpPrintersRedirect });
+  };
+
   const setRecentSites = (sites: string[]) => {
     state.recentSites = Array.isArray(sites) ? [...sites] : [];
     persist({ recentSites: state.recentSites });
@@ -254,6 +259,7 @@ export const useSettingManager = () => {
     setRdpClientOptionPreference,
     setRdpColorQualityPreference,
     setRdpSmartSizePreference,
+    setRdpPrintersRedirectPreference,
     setRecentSites
   };
 };

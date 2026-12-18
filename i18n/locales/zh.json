@@ -286,6 +286,7 @@
     "Charset": "字符集",
     "TerminalBackspace": "字符终端 Backspace As Ctrl + H",
     "Resolution": "分辨率",
+    "PrintersRedirect": "打印机重定向 (RDP)",
     "Default": "默认",
     "Auto": "自动",
     "Enable": "启用",

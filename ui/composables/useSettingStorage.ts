@@ -26,6 +26,7 @@ export interface UserSettingPersistedState {
   rdpClientOption: string[]
   rdpColorQuality: string
   rdpSmartSize: string
+  rdpPrintersRedirect: boolean
   recentSites: string[]
 }
 
@@ -52,6 +53,7 @@ const DEFAULT_STATE: UserSettingPersistedState = {
   rdpClientOption: [],
   rdpColorQuality: "32",
   rdpSmartSize: "0",
+  rdpPrintersRedirect: false,
   recentSites: []
 };
 

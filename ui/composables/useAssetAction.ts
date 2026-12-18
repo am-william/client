@@ -60,8 +60,16 @@ export const useAssetAction = () => {
   const { getMethodsForProtocol } = useConnectMethods();
   // prettier-ignore
   const { currentSite, currentConnectionInfoMap, currentRdpClientOption } = storeToRefs(userInfoStore);
-  const { charset, rdpResolution, backspaceAsCtrlH, keyboardLayout, rdpClientOption, rdpColorQuality, rdpSmartSize }
-    = settingManager;
+  const {
+    charset,
+    rdpResolution,
+    backspaceAsCtrlH,
+    keyboardLayout,
+    rdpClientOption,
+    rdpColorQuality,
+    rdpSmartSize,
+    rdpPrintersRedirect
+  } = settingManager;
 
   function buildLocalRdpParams() {
     const prefs = resolveGraphicsPreferences();
@@ -82,6 +90,11 @@ export const useAssetAction = () => {
     }
     if (options.includes("drives_redirect")) {
       params.drives_redirect = "1";
+    }
+    // 打印机重定向：本地偏好。v5.2+ 服务端原生支持该参数；
+    // 旧版服务端会忽略它，由 Rust 端改写 .rdp 内容（见 connect_token.rs）
+    if (rdpPrintersRedirect.value) {
+      params.printers_redirect = "1";
     }
 
     params.rdp_smart_size = prefs.resolvedSmartSize;

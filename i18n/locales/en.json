@@ -286,6 +286,7 @@
     "Charset": "Charset",
     "TerminalBackspace": "Terminal Backspace As Ctrl + H",
     "Resolution": "Resolution",
+    "PrintersRedirect": "Printer redirection (RDP)",
     "Default": "Default",
     "Auto": "Auto",
     "Enable": "Enable",
